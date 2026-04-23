@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fellow — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0f0f1a;
+    --surface: #16213e;
+    --card: #1a1a2e;
+    --purple: #7c3aed;
+    --purple-light: #a855f7;
+    --cyan: #06b6d4;
+    --green: #10b981;
+    --orange: #f97316;
+    --pink: #ec4899;
+    --gold: #fbbf24;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(124,58,237,0.25);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--bg); color: var(--text); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,15,26,0.92); backdrop-filter: blur(12px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem; border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; background: linear-gradient(135deg, var(--purple-light), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--purple-light); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 6rem 2rem 4rem; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(6,182,212,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(236,72,153,0.1) 0%, transparent 50%),
+                var(--bg);
+  }
+  .hero-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(124,58,237,0.3) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.4);
+    color: var(--purple-light); padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 2rem; position: relative;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    line-height: 1.05; position: relative;
+    background: linear-gradient(135deg, #fff 0%, var(--purple-light) 50%, var(--cyan) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { font-size: 1.15rem; color: var(--muted); margin-top: 1.5rem; font-weight: 300; position: relative; letter-spacing: 0.05em; }
+  .hero-sub span { color: var(--cyan); font-weight: 700; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; margin-top: 2.5rem; }
+  .btn-glow {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    color: #fff; padding: 0.85rem 2.2rem; border: none;
+    font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.9rem;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; display: inline-block; border-radius: 6px;
+    box-shadow: 0 0 20px rgba(124,58,237,0.45); transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .btn-glow:hover { box-shadow: 0 0 35px rgba(124,58,237,0.7); transform: translateY(-2px); }
+  .btn-border {
+    background: transparent; color: var(--cyan); padding: 0.85rem 2.2rem;
+    border: 1px solid var(--cyan); font-family: 'Lato', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block; border-radius: 6px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-border:hover { background: rgba(6,182,212,0.1); transform: translateY(-2px); }
+
+  /* STATS */
+  .hero-stats { display: flex; gap: 3rem; margin-top: 3.5rem; position: relative; flex-wrap: wrap; justify-content: center; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  /* SECTION COMMONS */
+  .section-wrap { padding: 5.5rem 2rem; max-width: 1050px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2.4rem; margin-bottom: 1rem; }
+  .section-rule { width: 50px; height: 3px; background: linear-gradient(90deg, var(--purple), var(--cyan)); border-radius: 2px; margin-bottom: 2.8rem; }
+
+  /* SOBRE MÍ */
+  #sobre-mi { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: auto 1fr; gap: 3.5rem; align-items: center; }
+  .about-avatar {
+    width: 180px; height: 180px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 4rem; color: #fff;
+    box-shadow: 0 0 40px rgba(124,58,237,0.45);
+  }
+  .about-text p { font-size: 1rem; line-height: 1.85; color: var(--muted); margin-bottom: 1rem; }
+  .about-text strong { color: var(--text); }
+  .about-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .tag {
+    padding: 0.3rem 0.9rem; border-radius: 50px; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .tag-mc { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+  .tag-py { background: rgba(251,191,36,0.12); color: var(--gold); border: 1px solid rgba(251,191,36,0.3); }
+  .tag-html { background: rgba(249,115,22,0.12); color: var(--orange); border: 1px solid rgba(249,115,22,0.3); }
+
+  /* HABILIDADES */
+  #habilidades { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem 1.5rem; text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .skill-card.mc::before { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+  .skill-card.py::before { background: linear-gradient(90deg, var(--gold), var(--orange)); }
+  .skill-card.html::before { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+  .skill-card.gen::before { background: linear-gradient(90deg, var(--purple), var(--purple-light)); }
+  .skill-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.4); border-color: rgba(124,58,237,0.5); }
+  .skill-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .skill-name { font-weight: 700; font-size: 1.05rem; color: var(--text); margin-bottom: 0.5rem; }
+  .skill-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .skill-level { margin-top: 1rem; }
+  .skill-bar-bg { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 2px; }
+  .skill-bar-fill.mc { background: linear-gradient(90deg, var(--green), var(--cyan)); width: 90%; }
+  .skill-bar-fill.py { background: linear-gradient(90deg, var(--gold), var(--orange)); width: 55%; }
+  .skill-bar-fill.html { background: linear-gradient(90deg, var(--orange), var(--pink)); width: 60%; }
+  .skill-bar-fill.gen { background: linear-gradient(90deg, var(--purple), var(--purple-light)); width: 85%; }
+  .skill-pct { font-size: 0.72rem; color: var(--muted); text-align: right; margin-top: 0.3rem; }
+
+  /* PROYECTOS */
+  #proyectos { background: var(--surface); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+  .project-thumb {
+    height: 150px; display: flex; align-items: center;
+    justify-content: center; font-size: 3.5rem; position: relative;
+  }
+  .project-thumb.t1 { background: linear-gradient(135deg, #064e3b, #065f46); }
+  .project-thumb.t2 { background: linear-gradient(135deg, #1e1b4b, #312e81); }
+  .project-thumb.t3 { background: linear-gradient(135deg, #7c2d12, #9a3412); }
+  .project-body { padding: 1.4rem; }
+  .project-tag {
+    display: inline-block; font-size: 0.68rem; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 0.2rem 0.7rem; border-radius: 50px;
+    margin-bottom: 0.6rem; font-weight: 700;
+  }
+  .pt-mc { background: rgba(16,185,129,0.15); color: var(--green); }
+  .pt-py { background: rgba(251,191,36,0.12); color: var(--gold); }
+  .pt-html { background: rgba(249,115,22,0.12); color: var(--orange); }
+  .project-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text); margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* NOTA APRENDIZAJE */
+  .learning-note {
+    margin-top: 2.5rem; background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.3); border-radius: 10px;
+    padding: 1.2rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .learning-note .note-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .learning-note p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .learning-note strong { color: var(--purple-light); }
+
+  /* CONTACTO */
+  #contacto { background: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); padding: 0.85rem 1rem; font-family: 'Lato', sans-serif;
+    font-size: 0.95rem; outline: none; border-radius: 8px;
+    transition: border-color 0.2s; resize: vertical;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(148,163,184,0.5); }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--purple); }
+  .contact-form textarea { min-height: 130px; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text); margin-bottom: 1rem; }
+  .contact-info p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.8rem; }
+  .contact-detail { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.9rem; }
+  .contact-detail .c-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .ci-dc { background: rgba(124,58,237,0.2); font-size: 1.1rem; }
+  .ci-gh { background: rgba(6,182,212,0.12); }
+  .ci-loc { background: rgba(16,185,129,0.12); }
+  .contact-detail span { color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--card); text-align: center; padding: 2rem;
+    font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em;
+    border-top: 1px solid var(--border);
+  }
+  footer span { color: var(--purple-light); }
+
+  /* PLANES */
+  #planes { background: var(--bg); }
+  .planes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+  .plan-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .plan-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+  .plan-featured { border: 1px solid rgba(168,85,247,0.6); box-shadow: 0 0 25px rgba(124,58,237,0.2); }
+  .plan-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+    padding: 0.25rem 0.7rem; border-radius: 50px;
+  }
+  .plan-header { padding: 1.8rem 1.5rem 1.2rem; text-align: center; }
+  .ph1 { background: linear-gradient(135deg, #064e3b22, #065f4622); border-bottom: 1px solid rgba(16,185,129,0.15); }
+  .ph2 { background: linear-gradient(135deg, #3b0764, #4c1d9522); border-bottom: 1px solid rgba(124,58,237,0.2); }
+  .ph3 { background: linear-gradient(135deg, #7c2d1222, #9a341222); border-bottom: 1px solid rgba(249,115,22,0.15); }
+  .ph4 { background: linear-gradient(135deg, #1e3a5f22, #1e40af22); border-bottom: 1px solid rgba(6,182,212,0.15); }
+  .plan-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
+  .plan-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text); }
+  .plan-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 0.05em; }
+  .plan-features { list-style: none; padding: 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; gap: 0.65rem; }
+  .plan-features li { font-size: 0.88rem; color: var(--muted); display: flex; align-items: flex-start; gap: 0.5rem; }
+  .plan-features li::before { content: none; }
+  .plan-footer { padding: 1.2rem 1.5rem; border-top: 1px solid var(--border); }
+  .btn-plan {
+    display: block; text-align: center; padding: 0.75rem; border-radius: 8px;
+    border: 1px solid var(--border); color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .btn-plan:hover { border-color: var(--purple-light); color: var(--purple-light); background: rgba(124,58,237,0.08); }
+  .btn-plan-featured {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    color: #fff; border: none; box-shadow: 0 0 16px rgba(124,58,237,0.4);
+  }
+  .btn-plan-featured:hover { color: #fff; background: linear-gradient(135deg, var(--purple-light), var(--cyan)); box-shadow: 0 0 24px rgba(124,58,237,0.6); }
+
+
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { gap: 1rem; font-size: 0.75rem; }
+    .about-grid { grid-template-columns: 1fr; text-align: center; }
+    .about-avatar { margin: 0 auto; }
+    .about-tags { justify-content: center; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Fellow.</span>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-badge">✦ Disponible para proyectos</div>
+  <h1 class="hero-name">Fellow</h1>
+  <p class="hero-sub">Developer de <span>Minecraft</span> · Aprendiz de Python &amp; HTML</p>
+  <div class="hero-btns">
+    <a href="#proyectos" class="btn-glow">Ver proyectos</a>
+    <a href="#contacto" class="btn-border">Contactame</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">⛏️</div>
+      <div class="stat-label">Minecraft Dev</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">🐍</div>
+      <div class="stat-label">Python</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">🌐</div>
+      <div class="stat-label">HTML &amp; CSS</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">🇦🇷</div>
+      <div class="stat-label">Argentina</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <div class="section-wrap">
+    <p class="section-label">Quién soy</p>
+    <h2 class="section-title">Sobre mí</h2>
+    <div class="section-rule"></div>
+    <div class="about-grid">
+      <div class="about-avatar">F</div>
+      <div class="about-text">
+        <p>Hola, soy <strong>Fellow</strong>, un developer apasionado por el mundo de <strong>Minecraft</strong>. Soy fundador de <strong>DarkFurix Network</strong>, mi propio servidor, y trabajo como developer en <strong>VoidMC Network</strong> y <strong>VyperCraft Network</strong>.</p>
+        <p>Me encanta crear, experimentar y resolver problemas con código. Cada día aprendo algo nuevo y disfruto del proceso de ir mejorando como desarrollador.</p>
+        <p>Cuando no estoy programando, seguramente estoy jugando o explorando nuevas ideas para mis próximos proyectos. 🎮</p>
+        <div class="about-tags">
+          <span class="tag tag-mc">⛏️ Minecraft</span>
+          <span class="tag tag-py">🐍 Python (aprendiendo)</span>
+          <span class="tag tag-html">🌐 HTML (aprendiendo)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="section-wrap">
+    <p class="section-label">Lo que sé hacer</p>
+    <h2 class="section-title">Habilidades</h2>
+    <div class="section-rule"></div>
+    <div class="skills-grid">
+      <div class="skill-card mc">
+        <span class="skill-icon">⛏️</span>
+        <div class="skill-name">Minecraft Dev</div>
+        <div class="skill-desc">Mi fuerte. Desarrollo de servidores, plugins, mapas y mecánicas personalizadas.</div>
+        <div class="skill-level">
+          <div class="skill-bar-bg"><div class="skill-bar-fill mc"></div></div>
+          <div class="skill-pct">Avanzado — 90%</div>
+        </div>
+      </div>
+      <div class="skill-card py">
+        <span class="skill-icon">🐍</span>
+        <div class="skill-name">Python</div>
+        <div class="skill-desc">Actualmente aprendiendo. Conceptos básicos, scripts y lógica de programación.</div>
+        <div class="skill-level">
+          <div class="skill-bar-bg"><div class="skill-bar-fill py"></div></div>
+          <div class="skill-pct">En progreso — 55%</div>
+        </div>
+      </div>
+      <div class="skill-card html">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-name">HTML &amp; CSS</div>
+        <div class="skill-desc">Aprendiendo a crear páginas web. Estructura, estilos y diseño básico.</div>
+        <div class="skill-level">
+          <div class="skill-bar-bg"><div class="skill-bar-fill html"></div></div>
+          <div class="skill-pct">En progreso — 60%</div>
+        </div>
+      </div>
+      <div class="skill-card gen">
+        <span class="skill-icon">🧠</span>
+        <div class="skill-name">Pensamiento lógico</div>
+        <div class="skill-desc">Resolución de problemas, lógica de programación y creatividad para diseñar soluciones.</div>
+        <div class="skill-level">
+          <div class="skill-bar-bg"><div class="skill-bar-fill gen"></div></div>
+          <div class="skill-pct">Fuerte — 85%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="section-wrap">
+    <p class="section-label">Mi trabajo</p>
+    <h2 class="section-title">Proyectos</h2>
+    <div class="section-rule"></div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb t1">🌑</div>
+        <div class="project-body">
+          <span class="project-tag pt-mc">Fundador · Owner</span>
+          <div class="project-name">DarkFurix Network</div>
+          <p class="project-desc">Mi propio servidor de Minecraft. Desarrollo completo del servidor, desde la configuración hasta las mecánicas y la experiencia de juego.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t2">🌀</div>
+        <div class="project-body">
+          <span class="project-tag pt-mc">Developer</span>
+          <div class="project-name">VoidMC Network</div>
+          <p class="project-desc">Trabajo como developer en VoidMC Network, aportando al desarrollo y mantenimiento del servidor.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t3">⚡</div>
+        <div class="project-body">
+          <span class="project-tag pt-mc">Sr. Moderador</span>
+          <div class="project-name">VyperCraft Network</div>
+          <p class="project-desc">Senior Moderator en VyperCraft Network, gestionando la comunidad, el orden del servidor y apoyando al equipo de staff.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="learning-note">
+      <span class="note-icon">🚀</span>
+      <p><strong>En constante crecimiento:</strong> Actualmente estoy aprendiendo Python y HTML. Pronto voy a sumar proyectos en estas tecnologías también. ¡Quedate atento!</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes">
+  <div class="section-wrap">
+    <p class="section-label">Servicios</p>
+    <h2 class="section-title">Planes</h2>
+    <div class="section-rule"></div>
+    <div class="planes-grid">
+
+      <div class="plan-card">
+        <div class="plan-header ph1">
+          <div class="plan-icon">🖥️</div>
+          <div class="plan-name">Servidor Básico</div>
+          <div class="plan-sub">Configuración lista para jugar</div>
+        </div>
+        <ul class="plan-features">
+          <li>✔ Configuración completa del servidor</li>
+          <li>✔ Plugins esenciales (Essentials, WorldEdit, etc.)</li>
+          <li>✔ Permisos y rangos básicos</li>
+          <li>✔ Spawn personalizado</li>
+          <li>✔ Soporte post-entrega</li>
+        </ul>
+        <div class="plan-footer">
+          <a href="#contacto" class="btn-plan">Consultar</a>
+        </div>
+      </div>
+
+      <div class="plan-card plan-featured">
+        <div class="plan-badge">⭐ Más popular</div>
+        <div class="plan-header ph2">
+          <div class="plan-icon">🌐</div>
+          <div class="plan-name">Network</div>
+          <div class="plan-sub">Servidor completo tipo red</div>
+        </div>
+        <ul class="plan-features">
+          <li>✔ Todo lo del plan Básico</li>
+          <li>✔ BungeeCord / Velocity configurado</li>
+          <li>✔ Múltiples submodos de juego</li>
+          <li>✔ Sistema de lobby y hub</li>
+          <li>✔ Base de datos y sincronización</li>
+          <li>✔ Panel de administración</li>
+        </ul>
+        <div class="plan-footer">
+          <a href="#contacto" class="btn-plan btn-plan-featured">Consultar</a>
+        </div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-header ph3">
+          <div class="plan-icon">🧩</div>
+          <div class="plan-name">Plugin Custom</div>
+          <div class="plan-sub">Desarrollo a medida</div>
+        </div>
+        <ul class="plan-features">
+          <li>✔ Plugin desarrollado desde cero</li>
+          <li>✔ Mecánicas únicas y personalizadas</li>
+          <li>✔ Comandos y permisos propios</li>
+          <li>✔ Compatible con tu servidor</li>
+          <li>✔ Código limpio y documentado</li>
+        </ul>
+        <div class="plan-footer">
+          <a href="#contacto" class="btn-plan">Consultar</a>
+        </div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-header ph4">
+          <div class="plan-icon">🛡️</div>
+          <div class="plan-name">Staff &amp; Gestión</div>
+          <div class="plan-sub">Moderación y organización</div>
+        </div>
+        <ul class="plan-features">
+          <li>✔ Configuración de sistema de staff</li>
+          <li>✔ Rangos y permisos organizados</li>
+          <li>✔ Reglas y protocolo de moderación</li>
+          <li>✔ Plugins anti-cheat y de seguridad</li>
+          <li>✔ Asesoría en gestión de comunidad</li>
+        </ul>
+        <div class="plan-footer">
+          <a href="#contacto" class="btn-plan">Consultar</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-wrap">
+    <p class="section-label">Hablemos</p>
+    <h2 class="section-title">Contacto</h2>
+    <div class="section-rule"></div>
+    <div class="contact-grid">
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" placeholder="Tu nombre o usuario de Discord" />
+        <input type="text" placeholder="Tu @ de Discord" />
+        <textarea placeholder="Tu mensaje o consulta..."></textarea>
+        <button type="submit" class="btn-glow" style="border:none; font-family:inherit; cursor:pointer;">Enviar mensaje</button>
+      </form>
+      <div class="contact-info">
+        <h3>¿Tenés un proyecto en Minecraft?</h3>
+        <p>Estoy disponible para colaboraciones, servidores, proyectos personalizados y más. ¡Escribime por Discord!</p>
+        <div class="contact-detail">
+          <div class="c-icon ci-dc">💬</div>
+          <span style="color: var(--purple-light); font-weight: 700;">@fellowzero97447</span>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon ci-loc">📍</div>
+          <span>Argentina 🇦🇷</span>
+        </div>
+        <div style="margin-top:1.5rem; background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.3); border-radius: 10px; padding: 1rem 1.2rem;">
+          <p style="font-size:0.85rem; color: var(--muted); margin:0;">⚡ Tiempo de respuesta habitual: <strong style="color:var(--text);">menos de 24hs</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Hecho con 💜 por <span>Fellow</span> — Argentina 2026
+</footer>
+
+</body>
+</html>
